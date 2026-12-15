@@ -13,18 +13,18 @@ The screenshots use made-up data (`.scratch/coffee-button/test-data/`).
 
 ## What this repository is
 
-A showcase, not a product. I built it for myself and a few friends to try, and
-I am publishing it as a record of how it was built rather than as an app to
+A showcase of my first phone 'app'. This is an MVP built wihtin a mock hackathon with Claude Code. 
+I built it for myself and a few friends to try, and I am publishing it as a record of how it was built rather than as an app to
 install. The interesting part is the process, and all of it is in the
 repository:
 
 - **A design agreed before any code.** `docs/DESIGN.md` was written after a
-  questioning session on 3 November 2026 and has been kept current since, with
+  questioning session (/grill-me /to-spec /to-ticket skills from Matt Pocock) on 3 November 2026 and has been kept current since, with
   each later decision dated and tied to its ticket.
 - **Small tickets with acceptance boxes.** All 39 are in
   `.scratch/coffee-button/issues/`, with the screenshots taken to check them in
   `.scratch/coffee-button/shots/`.
-- **Test-first, at agreed seams.** 394 Vitest tests. The rules live in
+- **Test-first, at agreed seams.** 394 Vitest tests. TDD always (that's my cult right there!). The rules live in
   `src/domain` as pure functions with a test beside every module; each device
   (clock, clipboard, audio, haptics, timers, storage) sits behind one interface
   with a real implementation and a fake. The DOM glue in `src/ui` is not unit
@@ -39,7 +39,7 @@ repository:
 It also talks to a real bank: with a Starling personal access token, each press
 moves the coffee's price into a savings Space, through a small relay
 (`relay-worker/`) because Starling's API sends no CORS headers. The token stays
-on the phone and is never exported.
+on the phone and is never exported. 
 
 ## Install on your iPhone
 
@@ -75,6 +75,10 @@ app's Settings to its address.
 `docs/DESIGN.md` is the agreed design and the reasons behind it.
 `docs/HANDOFF.md` is the current state and what is still open. `CLAUDE.md`
 describes how the code is laid out and the rules it is built under.
+
+## Future
+
+I think the app is interesting, useful even. It employs classical behavioural economics and the user experience is agreeable. To extend this project, I'd partner with an investment provider, get licensed with openbanking, publish on the app store, and market the app at savers - taking a cut off from the investment provider. Perhaps after my next bonus..   
 
 ## Develop
 
