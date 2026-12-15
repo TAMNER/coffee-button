@@ -2,7 +2,7 @@
 
 A Home Screen web app that is just a coffee cup. Tap it when you skip buying a
 coffee: a two-second ceremony plays and the coffee's price goes on a ledger you
-clear into your Stocks and Shares ISA once a month.
+clear into your Stocks and Shares ISA / Investment account once a month.
 
 <p>
   <img src="docs/screens/cup.png" width="260" alt="The cup screen: a drawn coffee cup, this month's total and an Invest button" />
