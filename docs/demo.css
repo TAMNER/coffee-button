@@ -1,0 +1,215 @@
+.demo-page {
+  width: min(100% - 40px, 600px);
+  margin: 0 auto;
+  padding: 30px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+.demo-header {
+  display: grid;
+  gap: 8px;
+}
+
+.demo-safety { margin: 0; font-weight: 400; line-height: 1.4; }
+
+.demo-header h1 {
+  margin: 0;
+  font-size: clamp(42px, 11vw, 76px);
+  line-height: 0.92;
+  max-width: 680px;
+}
+
+.demo-lede,
+.demo-explainer {
+  max-width: 620px;
+  margin: 4px 0 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.demo-card {
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 8px 8px 0 var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.demo-card-head,
+.demo-total-row,
+.demo-retry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.demo-card-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(27px, 7vw, 36px);
+}
+
+.demo-status {
+  border: 2px solid var(--ink);
+  padding: 7px 10px;
+  background: var(--mustard);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.demo-status[data-offline="true"] {
+  background: var(--paper-2);
+}
+
+.demo-cup-button {
+  min-height: 170px;
+  width: 100%;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font: inherit;
+  font-size: clamp(21px, 5vw, 30px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.demo-cup-button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+}
+
+.demo-cup-button:disabled {
+  cursor: default;
+  background: var(--paper-2);
+}
+
+.demo-cup { width: 164px; height: 164px; flex: 0 0 auto; }
+.demo-explainer { font-size: 16px; font-weight: 400; }
+
+.demo-controls,
+.demo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.demo-toggle {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-toggle input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  cursor: pointer;
+}
+
+.demo-toggle input:checked { background: var(--cobalt); }
+.demo-toggle input:checked::after { content: '✓'; color: var(--cream); font-size: 18px; font-weight: 800; line-height: 18px; }
+
+.demo-countdown {
+  min-height: 22px;
+  font-weight: 700;
+}
+
+.demo-actions button,
+.demo-retry-row button {
+  min-height: 52px;
+  border: 3px solid var(--ink);
+  padding: 9px 14px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.demo-actions button:disabled,
+.demo-retry-row button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.demo-total-row {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+  font-size: 17px;
+}
+
+.demo-total-row strong { font-size: 24px; }
+
+.demo-entries {
+  list-style: none;
+  margin: -8px 0 0;
+  padding: 0;
+}
+
+.demo-entries li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 2px solid var(--paper-2);
+  padding: 10px 0;
+}
+
+.demo-entry-status {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.demo-retry-row {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+
+.demo-retry-row p { margin: 0; }
+
+.demo-footer-actions { display: flex; justify-content: flex-end; }
+.demo-link {
+  min-height: 44px;
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.demo-page button:focus-visible,
+.demo-toggle input:focus-visible { outline: 4px solid var(--cobalt); outline-offset: 3px; }
+
+@media (max-width: 540px) {
+  .demo-page { width: calc(100% - 36px); padding-top: 20px; }
+  .demo-card { padding: 14px; }
+  .demo-card-head h2 { font-size: 22px; }
+  .demo-cup-button { min-height: 158px; gap: 0; flex-direction: column; padding: 8px 0 12px; }
+  .demo-cup { width: 128px; height: 128px; }
+  .demo-retry-row, .demo-total-row { flex-wrap: wrap; }
+  .demo-actions button { flex-grow: 1; padding-inline: 6px; }
+}

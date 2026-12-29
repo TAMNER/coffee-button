@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6cdc1">
+  <title>Coffee Button · Offline demo</title>
+  <link rel="stylesheet" href="../src/style.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main class="demo-page">
+    <header class="demo-header">
+      <h1>Coffee Button</h1>
+      <p class="demo-lede">Skipped a coffee? Tap the cup to set the price aside. You have five seconds to undo it.</p>
+      <p class="demo-safety">Demo only. No bank connection or real transfers.</p>
+    </header>
+
+    <section class="demo-card" aria-labelledby="demo-title">
+      <div class="demo-card-head">
+        <div>
+          <h2 id="demo-title">Coffee · £3.50</h2>
+        </div>
+        <span id="connection" class="demo-status" aria-live="polite">Online</span>
+      </div>
+
+      <button id="save" class="demo-cup-button" type="button" aria-label="Save a fictional £3.50 coffee">
+        <!-- Original cup from src/ui/cup-art.ts, rendered for file access. -->
+        <svg class="demo-cup" viewBox="40 245 320 320" aria-hidden="true">
+  <defs><clipPath id="coffee"><path d="M128 318 H262 V462 Q262 490 234 490 H156 Q128 490 128 462Z"/></clipPath></defs>
+  <g class="cp-shadow" transform="translate(10 10)"><circle cx="195" cy="400" r="150"/></g>
+  <circle class="cp-mustard cup-disc" cx="195" cy="400" r="150"/>
+  <g class="cup-figure">
+    <g class="cp-shadow" transform="translate(8 8)">
+    <rect class="cp-cobalt" x="96" y="488" width="198" height="18" rx="9"/>
+    <path class="cp-tomato" fill-rule="evenodd" d="M258 350 H304 V436 H258 V414 H282 V372 H258Z"/>
+    <path class="cp-cream" d="M128 318 H262 V462 Q262 490 234 490 H156 Q128 490 128 462Z"/><rect class="cp-cobalt" x="120" y="308" width="150" height="18" rx="9"/></g>
+
+    <rect class="cp-cobalt" x="96" y="488" width="198" height="18" rx="9"/>
+    <path class="cp-tomato" fill-rule="evenodd" d="M258 350 H304 V436 H258 V414 H282 V372 H258Z"/>
+    <path class="cp-cream" d="M128 318 H262 V462 Q262 490 234 490 H156 Q128 490 128 462Z"/>
+    <g clip-path="url(#coffee)">
+      <g class="cup-liquid">
+        <rect class="cp-coffee" x="120" y="336" width="150" height="170"/>
+        <rect class="cp-foam" x="120" y="336" width="150" height="16"/>
+        <circle class="cp-foam" cx="150" cy="352" r="9"/>
+        <circle class="cp-foam" cx="190" cy="354" r="11"/>
+        <circle class="cp-foam" cx="232" cy="351" r="8"/>
+      </g>
+    </g>
+    <rect class="cp-cobalt" x="120" y="308" width="150" height="18" rx="9"/>
+  </g>
+</svg>
+        <span>Tap to save £3.50</span>
+      </button>
+
+      <div class="demo-controls">
+        <label class="demo-toggle">
+          <input id="offline" type="checkbox">
+          <span>Simulate offline</span>
+        </label>
+        <span id="undo-countdown" class="demo-countdown" aria-live="polite"></span>
+      </div>
+      <div class="demo-actions">
+        <button id="undo" class="demo-secondary" type="button" disabled>Undo press</button>
+        <button id="finish-window" class="demo-secondary" type="button" disabled>Skip the wait</button>
+      </div>
+
+      <div class="demo-total-row">
+        <span>Set aside</span>
+        <strong id="total">£0.00</strong>
+      </div>
+      <ol id="entries" class="demo-entries" aria-live="polite" aria-label="Demo ledger"></ol>
+
+      <div class="demo-retry-row">
+        <p id="queue-note">No transfers waiting.</p>
+        <button id="retry" type="button" disabled>Retry now</button>
+      </div>
+      <div class="demo-footer-actions">
+        <button id="reset" class="demo-link" type="button">Reset demo</button>
+      </div>
+    </section>
+
+    <p class="demo-explainer">To try a failed transfer, choose “Simulate offline”, tap the cup and wait five seconds. Go back online and retry. Reloading clears the ledger.</p>
+  </main>
+  <script src="./demo-state.js"></script>
+  <script src="./demo.js"></script>
+</body>
+</html>
